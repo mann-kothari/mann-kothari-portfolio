@@ -1,12 +1,9 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mann Kothari</title>
-<meta name="claude:search" content="A personal portfolio for Mann Kothari, a data and business analytics graduate. Visitors browse project cards for two hackathon builds and three analytics projects, filter them by type, open each as a short case study, copy contact details and switch between light and dark themes. Warm off-white and beige palette with a sage accent and serif headings. Also known as a data analyst or developer portfolio.">
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -62,7 +59,7 @@ body::before {
   content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
   z-index: 10; background: var(--bg);
 }
-.wrap { max-width: 1080px; margin: 0 auto; }
+.wrap { max-width: 1080px; margin: 0 auto; position: relative; z-index: 1; }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 0.2em; transition: text-decoration-color .2s, color .2s; }
 a:hover { text-decoration-color: var(--accent); color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -258,6 +255,24 @@ section.block::before {
 
 footer { padding-top: 2.5rem; font-size: 0.8125rem; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1rem; border-top: 1px solid var(--line); }
 
+/* Floating technology badges */
+.floaters { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.fl {
+  position: absolute; left: min(var(--x), calc(100% - 8.5rem)); top: var(--y);
+  transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+.fl-in {
+  display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0.9rem 0.4rem 0.55rem; border-radius: 999px;
+  background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 0.8125rem; font-weight: 500;
+  box-shadow: 0 8px 24px -14px var(--shadow); opacity: 0.62;
+  animation: float var(--t, 9s) ease-in-out var(--d, 0s) infinite alternate;
+}
+.fl-in svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+@keyframes float {
+  from { transform: translate(0, 0) rotate(var(--r, -3deg)); }
+  to { transform: translate(var(--dx, 10px), var(--dy, -16px)) rotate(calc(var(--r, -3deg) * -1)); }
+}
+
 /* Case study dialog */
 dialog {
   padding: 0; border: 1px solid var(--line); border-radius: 20px; background: var(--bg); color: var(--ink);
@@ -307,14 +322,44 @@ dialog[open] { animation: dlg .4s cubic-bezier(.2,.7,.2,1); }
   .hero { padding-block: 3.5rem 3rem; }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .about { grid-template-columns: minmax(0, 1fr); }
+  .fl.m-hide { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
+<!-- Google Analytics 4: put your Measurement ID on the next code line -->
+<script>
+  var GA_ID = "GTM-WV5LJ6M";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  if (!/X{6,}/.test(GA_ID)) {
+    var gaScript = document.createElement("script");
+    gaScript.async = true;
+    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(gaScript);
+    gtag("js", new Date());
+    gtag("config", GA_ID);
+  }
+</script>
 </head>
 <body>
+<div class="floaters" aria-hidden="true">
+  <span class="fl" style="--x:4%;--y:12%;--t:9s;--d:-2s;--dx:12px;--dy:-18px;--r:-4deg" data-depth="1.2"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>Python</span></span>
+  <span class="fl" style="--x:83%;--y:10%;--t:11s;--d:-5s;--dx:-10px;--dy:16px;--r:3deg" data-depth="0.8"><span class="fl-in"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>MySQL</span></span>
+  <span class="fl" style="--x:9%;--y:33%;--t:8s;--d:-1s;--dx:14px;--dy:12px;--r:4deg" data-depth="1.4"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>Power BI</span></span>
+  <span class="fl" style="--x:86%;--y:31%;--t:10s;--d:-7s;--dx:-14px;--dy:-14px;--r:-3deg" data-depth="1"><span class="fl-in"><svg viewBox="0 0 24 24"><rect x="3" y="12" width="5" height="5" rx="1"/><rect x="9.5" y="12" width="5" height="5" rx="1"/><rect x="16" y="12" width="5" height="5" rx="1"/><rect x="9.5" y="6" width="5" height="5" rx="1"/><path d="M2.5 20h19"/></svg>Docker</span></span>
+  <span class="fl" style="--x:3%;--y:56%;--t:12s;--d:-3s;--dx:10px;--dy:-20px;--r:5deg" data-depth="0.7"><span class="fl-in"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 3-4 4-10 6.5"/></svg>Git</span></span>
+  <span class="fl" style="--x:78%;--y:52%;--t:9s;--d:-6s;--dx:-12px;--dy:18px;--r:-5deg" data-depth="1.3"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-4 4v-4H4z"/><circle cx="12" cy="10.5" r="1"/></svg>Claude</span></span>
+  <span class="fl" style="--x:11%;--y:76%;--t:10s;--d:-4s;--dx:16px;--dy:-12px;--r:3deg" data-depth="0.9"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M3 5h11v7H8l-3 3v-3H3z"/><path d="M17 9h4v8h-1v3l-3-3h-6v-2"/></svg>ChatGPT</span></span>
+  <span class="fl m-hide" style="--x:84%;--y:72%;--t:11s;--d:-8s;--dx:-10px;--dy:-16px;--r:-4deg" data-depth="1.1"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M3 6h5c4 0 4 6 8 6h5M3 12h18M3 18h5c4 0 4-6 8-6"/></svg>Kafka</span></span>
+  <span class="fl" style="--x:30%;--y:90%;--t:8s;--d:-2s;--dx:12px;--dy:-14px;--r:4deg" data-depth="1.2"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg>Redis</span></span>
+  <span class="fl m-hide" style="--x:62%;--y:88%;--t:12s;--d:-9s;--dx:-14px;--dy:12px;--r:-3deg" data-depth="0.8"><span class="fl-in"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 10h17M3.5 15h17M9.5 4.5v15"/></svg>Excel</span></span>
+  <span class="fl m-hide" style="--x:24%;--y:5%;--t:10s;--d:-5s;--dx:10px;--dy:16px;--r:3deg" data-depth="1"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M9 4C6 4 7 9 5 12c2 3 1 8 4 8M15 4c3 0 2 5 4 8-2 3-1 8-4 8"/></svg>Java</span></span>
+  <span class="fl" style="--x:58%;--y:8%;--t:9s;--d:-3s;--dx:-12px;--dy:14px;--r:-5deg" data-depth="0.9"><span class="fl-in"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>Linux</span></span>
+  <span class="fl m-hide" style="--x:91%;--y:90%;--t:11s;--d:-6s;--dx:-8px;--dy:-18px;--r:4deg" data-depth="1.2"><span class="fl-in"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17 8.5 4.5 4.5 0 0 1 17.5 18z"/></svg>AWS</span></span>
+</div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="wrap">
   <header class="nav" id="nav">
@@ -542,7 +587,7 @@ dialog[open] { animation: dlg .4s cubic-bezier(.2,.7,.2,1); }
         </div>
         <div class="tool-group">
           <h3>ML and pipelines</h3>
-          <ul><li>scikit-learn</li><li>XGBoost</li><li>TensorFlow</li><li>Streamlit</li><li>Apache Kafka</li><li>FastAPI</li><li>Docker</li></ul>
+          <ul><li>scikit-learn</li><li>XGBoost</li><li>TensorFlow</li><li>Streamlit</li><li>Apache Kafka</li><li>Redis</li><li>FastAPI</li><li>Docker</li></ul>
         </div>
         <div class="tool-group">
           <h3>Ways of working</h3>
@@ -605,6 +650,7 @@ dialog[open] { animation: dlg .4s cubic-bezier(.2,.7,.2,1); }
   <footer>
     <span>Kushalgarh, Rajasthan, India</span>
     <a href="#top">Back to top</a>
+    <span>This site uses Google Analytics.</span>
   </footer>
 </div>
 
@@ -854,6 +900,24 @@ dialog[open] { animation: dlg .4s cubic-bezier(.2,.7,.2,1); }
     });
   }
 
+  // Gentle pointer parallax for the floating badges
+  var fls = Array.prototype.slice.call(document.querySelectorAll(".fl"));
+  if (!reduce && fls.length) {
+    var pend = false, px = 0, py = 0;
+    window.addEventListener("pointermove", function (e) {
+      px = e.clientX / window.innerWidth - 0.5; py = e.clientY / window.innerHeight - 0.5;
+      if (pend) return;
+      pend = true;
+      requestAnimationFrame(function () {
+        pend = false;
+        fls.forEach(function (el) {
+          var d = parseFloat(el.getAttribute("data-depth")) || 1;
+          el.style.transform = "translate(" + (-px * 28 * d).toFixed(1) + "px," + (-py * 28 * d).toFixed(1) + "px)";
+        });
+      });
+    }, { passive: true });
+  }
+
   // Copy buttons
   document.querySelectorAll(".copy").forEach(function (btn) {
     var label = btn.textContent;
@@ -894,5 +958,3 @@ dialog[open] { animation: dlg .4s cubic-bezier(.2,.7,.2,1); }
 </script>
 </body>
 </html>
-
-</body></html>
