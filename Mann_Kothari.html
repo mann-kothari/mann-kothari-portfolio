@@ -330,18 +330,11 @@ dialog[open] { animation: dlg .4s cubic-bezier(.2,.7,.2,1); }
 }
 </style>
 <!-- Google Analytics 4: put your Measurement ID on the next code line -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WV5LJ6ML"></script>
 <script>
-  var GA_ID = "GTM-WV5LJ6M";
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  if (!/X{6,}/.test(GA_ID)) {
-    var gaScript = document.createElement("script");
-    gaScript.async = true;
-    gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
-    document.head.appendChild(gaScript);
-    gtag("js", new Date());
-    gtag("config", GA_ID);
-  }
+  gtag('js', new Date());
 </script>
 </head>
 <body>
